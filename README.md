@@ -30,19 +30,36 @@ pi-opencode-go-rotator init
 pi-opencode-go-rotator configure-pi
 ```
 
-## Required environment variables
+## Required environment variables / env file
 
 Never put API keys in `accounts.json`. Store env var names only.
+
+For global install or service use, put secrets in:
+
+```text
+~/.pi-opencode-go-rotator/.env
+```
+
+Recommended permissions:
+
+```bash
+mkdir -p ~/.pi-opencode-go-rotator
+chmod 700 ~/.pi-opencode-go-rotator
+cat > ~/.pi-opencode-go-rotator/.env <<'EOF'
+OPENCODE_GO_KEY_1="replace-with-key-1"
+OPENCODE_GO_KEY_2="replace-with-key-2"
+PI_OPENCODE_GO_ROTATOR_DUMMY_KEY="proxy-managed"
+PI_OPENCODE_GO_ROTATOR_LOG_LEVEL="info"
+PI_OPENCODE_GO_ROTATOR_MAX_BODY_BYTES="26214400"
+EOF
+chmod 600 ~/.pi-opencode-go-rotator/.env
+```
+
+Shell exports also work and override `.env`:
 
 ```bash
 export OPENCODE_GO_KEY_1="..."
 export OPENCODE_GO_KEY_2="..."
-# Optional
-export PI_OPENCODE_GO_ROTATOR_DIR="$HOME/.pi-opencode-go-rotator"
-export PI_OPENCODE_GO_ROTATOR_LOG_LEVEL="info"
-export PI_OPENCODE_GO_ROTATOR_MAX_BODY_BYTES="26214400"
-# Dummy only so pi-mono considers provider configured. Not sent upstream by pi; proxy replaces auth.
-export PI_OPENCODE_GO_ROTATOR_DUMMY_KEY="proxy-managed"
 ```
 
 ## Config
@@ -73,12 +90,44 @@ Example:
 
 ## Run
 
+From source:
+
 ```bash
-pi-opencode-go-rotator start
+node src/cli.ts start
 # dashboard: http://localhost:51210/dashboard
 ```
 
+Global install from local checkout:
+
+```bash
+npm install -g /root/pi-opencode-go-rotator
+pi-opencode-go-rotator start
+```
+
 `init` only creates local rotator config. `configure-pi` is the command that modifies `~/.pi/agent/models.json`.
+
+## Service template
+
+System service management belongs to infra, but this is a working systemd unit template:
+
+```ini
+[Unit]
+Description=pi-opencode-go-rotator
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+Environment=PI_OPENCODE_GO_ROTATOR_DIR=/root/.pi-opencode-go-rotator
+EnvironmentFile=/root/.pi-opencode-go-rotator/.env
+ExecStart=/usr/bin/pi-opencode-go-rotator start
+Restart=always
+RestartSec=5
+WorkingDirectory=/root/pi-opencode-go-rotator
+
+[Install]
+WantedBy=multi-user.target
+```
 
 ## Contract
 

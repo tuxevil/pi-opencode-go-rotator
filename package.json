@@ -1,0 +1,41 @@
+{
+  "name": "pi-opencode-go-rotator",
+  "version": "0.1.0",
+  "description": "Multi-account rotation proxy for OpenCode Go flat-rate subscriptions with budget-aware dashboard",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pi-opencode-go-rotator": "bin/pi-opencode-go-rotator.js"
+  },
+  "scripts": {
+    "start": "node src/cli.ts start",
+    "init": "node src/cli.ts init",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "check": "npm run typecheck && npm test"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "accounts.example.json"
+  ],
+  "keywords": [
+    "pi-package",
+    "pi",
+    "opencode-go",
+    "proxy",
+    "rotation",
+    "dashboard",
+    "flat-rate"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

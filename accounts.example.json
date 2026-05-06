@@ -1,0 +1,21 @@
+{
+  "proxyPort": 51210,
+  "upstreamBaseUrl": "https://opencode.ai/zen/go/v1",
+  "accounts": [
+    {
+      "id": "opencode-go-1",
+      "label": "OpenCode Go Account 1",
+      "keyEnv": "OPENCODE_GO_KEY_1"
+    },
+    {
+      "id": "opencode-go-2",
+      "label": "OpenCode Go Account 2",
+      "keyEnv": "OPENCODE_GO_KEY_2"
+    }
+  ],
+  "rotation": {
+    "maxConcurrentRequestsPerAccount": 1,
+    "cooldownMs": 300000,
+    "budgetGuardPercent": 95
+  }
+}
